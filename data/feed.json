@@ -93,6 +93,20 @@
       "wtpTags": ["paywall_escape", "forced_migration"],
       "tier": "MEDIUM_WTP",
       "summary": "261 pts, 368 comments on HN as devs migrate prompt/agent workflows off Claude subscriptions following 5.6 pretraining restrictions."
+    },
+    {
+      "id": "ps-007",
+      "source": "reddit_sft_free",
+      "title": "ChatGPT Thinking-Mode Credit Wall (861↑) + Gemini 3.8 Flash 2x API Price Hike on Jan 1, 2027",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1ypxyeo/bye_bye_chatgpt_at_least_theyre_honest_about_it/",
+      "author": "u/Kind_Substance_8981",
+      "likes": 861,
+      "comments": 329,
+      "postedAt": "2026-12-21T04:34:29Z",
+      "wtpScore": 88,
+      "wtpTags": ["paywall_escape", "budget_leak", "regulatory_deadline"],
+      "tier": "HIGH_WTP",
+      "summary": "861 upvotes, 329 comments on r/ChatGPT over 5-hour thinking-mode credit limits (2% per prompt) + r/GoogleGeminiAI Jan 1 2x Flash price hike ($0.75->$1.50). High-WTP wedge for a zero-upload ChatGPT/Gemini -> OpenRouter/DeepSeek conversation & custom-GPT migrator."
     }
   ]
 }
