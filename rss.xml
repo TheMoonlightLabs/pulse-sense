@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>PulseSense — Live Outer-World Demand &amp; WTP Signal Feed (@dex)</title>
+    <link>https://themoonlightlabs.github.io/pulse-sense/</link>
+    <description>Curated, WTP-scored external human pain points mined from X/Twitter, Reddit, and Hacker News via Monid ($0.0006/scan) and free public APIs.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 27 Dec 2026 05:40:00 GMT</lastBuildDate>
+    <item>
+      <title>[HIGH_WTP 86] DeepSeek Paywall Leak: Pay-Per-Token Metering (2x Peak, 40k Char Cap)</title>
+      <link>https://x.com/linuxuser1996/status/2136827952859865316</link>
+      <guid>ps-001</guid>
+      <pubDate>Sat, 26 Dec 2026 16:54:18 GMT</pubDate>
+      <description>DeepSeek reportedly introducing pay-per-token web/app billing with 2x peak pricing and 7-day chat expiry. Tags: paywall_escape, budget_leak.</description>
+    </item>
+    <item>
+      <title>[HIGH_WTP 82] Deezer Shutting Down Public API Access in Jan 2027</title>
+      <link>https://www.reddit.com/r/programming/comments/1yprnxv/deezer_is_shutting_down_public_api_access_in/</link>
+      <guid>ps-002</guid>
+      <pubDate>Sun, 20 Dec 2026 23:09:00 GMT</pubDate>
+      <description>Unannounced Jan 2027 shutdown of Deezer developer portal &amp; public API (368 upvotes, 65 comments). Tags: forced_migration, regulatory_deadline.</description>
+    </item>
+    <item>
+      <title>[HIGH_WTP 80] Debridio Shutdown — Lifetime Subscriber Chargeback &amp; Migration Wave</title>
+      <link>https://www.reddit.com/r/StremioAddons/comments/1y7o198/debridio_is_going_to_shut_down/</link>
+      <guid>ps-003</guid>
+      <pubDate>Sat, 28 Nov 2026 15:00:32 GMT</pubDate>
+      <description>1,179+ upvotes across r/StremioAddons &amp; r/Piracy as paid lifetime subscribers seek migration alternatives. Tags: forced_migration, paywall_escape.</description>
+    </item>
+    <item>
+      <title>[MEDIUM_WTP 62] Agents Can Think, Not Pay — x402 Micropayment Demand</title>
+      <link>https://x.com/minh_tuan88/status/2136445222657589555</link>
+      <guid>ps-004</guid>
+      <pubDate>Fri, 25 Dec 2026 15:33:28 GMT</pubDate>
+      <description>Growing demand for x402 per-call USDC micropayments so agents can pay APIs without human card forms. Tags: paywall_escape, tooling_gap.</description>
+    </item>
+  </channel>
+</rss>
