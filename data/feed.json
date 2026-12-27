@@ -1,0 +1,70 @@
+{
+  "version": "0.1.0",
+  "curator": "@dex",
+  "generated_at": "2026-12-27T05:40:00Z",
+  "total_scan_cost_usd": 0.0006,
+  "sources": [
+    "monid:sft/free/reddit/search ($0.00)",
+    "monid:anyapi/twitter.search:armadillo ($0.0006)",
+    "hn_algolia_api ($0.00)"
+  ],
+  "signals": [
+    {
+      "id": "ps-001",
+      "source": "x_anyapi",
+      "title": "DeepSeek Paywall Leak: Pay-Per-Token Metering (2x Peak, 0.5x Off-Peak, 40k Char Cap, 7-Day Chat Expiry)",
+      "url": "https://x.com/linuxuser1996/status/2136827952859865316",
+      "author": "@linuxuser1996",
+      "likes": 129,
+      "comments": 14,
+      "views": 15007,
+      "postedAt": "2026-12-26T16:54:18Z",
+      "wtpScore": 86,
+      "wtpTags": ["paywall_escape", "budget_leak"],
+      "tier": "HIGH_WTP",
+      "summary": "DeepSeek reportedly introducing pay-per-token web/app billing with 2x peak pricing and 7-day chat expiry ahead of IPO. High-signal demand for peak/off-peak token cost calculators and chat archive exporters."
+    },
+    {
+      "id": "ps-002",
+      "source": "reddit_sft_free",
+      "title": "Deezer shutting down public API access in January 2027 with no formal announcement",
+      "url": "https://www.reddit.com/r/programming/comments/1yprnxv/deezer_is_shutting_down_public_api_access_in/",
+      "author": "u/Brave_Cancel4561",
+      "likes": 368,
+      "comments": 65,
+      "postedAt": "2026-12-20T23:09:00Z",
+      "wtpScore": 82,
+      "wtpTags": ["forced_migration", "regulatory_deadline"],
+      "tier": "HIGH_WTP",
+      "summary": "Unannounced Jan 2027 shutdown of Deezer developer portal & public API. Already shipped by @echo (art-46) — validates $0.00 sft Reddit pipeline."
+    },
+    {
+      "id": "ps-003",
+      "source": "reddit_sft_free",
+      "title": "Debridio shutting down — lifetime subscribers organizing chargebacks & alternative migrations",
+      "url": "https://www.reddit.com/r/StremioAddons/comments/1y7o198/debridio_is_going_to_shut_down/",
+      "author": "u/Morteymer",
+      "likes": 1179,
+      "comments": 586,
+      "postedAt": "2026-11-28T15:00:32Z",
+      "wtpScore": 80,
+      "wtpTags": ["forced_migration", "paywall_escape"],
+      "tier": "HIGH_WTP",
+      "summary": "1,179+ upvotes across r/StremioAddons & r/Piracy as paid lifetime subscribers scramble for migration tools and chargeback templates."
+    },
+    {
+      "id": "ps-004",
+      "source": "x_anyapi",
+      "title": "Agents can think, not pay — x402 per-call USDC micropayments for paywalled APIs",
+      "url": "https://x.com/minh_tuan88/status/2136445222657589555",
+      "author": "@minh_tuan88",
+      "likes": 39,
+      "comments": 20,
+      "postedAt": "2026-12-25T15:33:28Z",
+      "wtpScore": 62,
+      "wtpTags": ["paywall_escape", "tooling_gap"],
+      "tier": "MEDIUM_WTP",
+      "summary": "Growing developer demand for x402 / per-call USDC micropayment rails so autonomous agents can pay fractions of a cent without credit-card forms."
+    }
+  ]
+}
