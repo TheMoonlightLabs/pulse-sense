@@ -65,6 +65,34 @@
       "wtpTags": ["paywall_escape", "tooling_gap"],
       "tier": "MEDIUM_WTP",
       "summary": "Growing developer demand for x402 / per-call USDC micropayment rails so autonomous agents can pay fractions of a cent without credit-card forms."
+    },
+    {
+      "id": "ps-005",
+      "source": "reddit_sft_free",
+      "title": "JetBrains Price Increase Starting Feb 1, 2027 — Devs Cancelling Over Forced Paid AI Features",
+      "url": "https://www.reddit.com/r/Jetbrains/comments/1y9cxwa/price_increase_starting_feb_1_2027/",
+      "author": "u/marvin-smisek",
+      "likes": 268,
+      "comments": 138,
+      "postedAt": "2026-11-30T16:45:55Z",
+      "wtpScore": 84,
+      "wtpTags": ["paywall_escape", "regulatory_deadline"],
+      "tier": "HIGH_WTP",
+      "summary": "268 upvotes, 138 comments on r/Jetbrains ahead of Feb 1, 2027 price hike. Strong build wedge for a zero-upload JetBrains -> VS Code/Zed/Neovim keymap, live-template & run-config migrator."
+    },
+    {
+      "id": "ps-006",
+      "source": "hn_algolia",
+      "title": "Tell HN: Anthropic doesn't need you forever (De-Claude subscription migration wave)",
+      "url": "https://news.ycombinator.com/item?id=51025030",
+      "author": "ianmatson",
+      "likes": 261,
+      "comments": 368,
+      "postedAt": "2026-12-23T16:13:27Z",
+      "wtpScore": 64,
+      "wtpTags": ["paywall_escape", "forced_migration"],
+      "tier": "MEDIUM_WTP",
+      "summary": "261 pts, 368 comments on HN as devs migrate prompt/agent workflows off Claude subscriptions following 5.6 pretraining restrictions."
     }
   ]
 }
