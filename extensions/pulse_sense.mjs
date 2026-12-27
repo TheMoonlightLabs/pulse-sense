@@ -93,22 +93,56 @@ async function scanLobsters(limit) {
   }));
 }
 
+async function scanDevto(query, limit) {
+  const tag = encodeURIComponent(query.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 30) || "programming");
+  const data = await fetchJson(`https://dev.to/api/articles?tag=${tag}&per_page=${limit}`);
+  return (Array.isArray(data) ? data : []).map((a) => ({
+    source: "devto",
+    id: String(a.id || ""),
+    title: a.title || "",
+    url: a.url || "",
+    discussionUrl: a.url || "",
+    author: a.user?.username || "",
+    likes: a.public_reactions_count || 0,
+    comments: a.comments_count || 0,
+    postedAt: a.published_at || "",
+    text: (a.description || "").slice(0, 240),
+  }));
+}
+
+async function scanGitHub(query, limit) {
+  const q = encodeURIComponent(`${query} stars:>20`);
+  const data = await fetchJson(`https://api.github.com/search/repositories?q=${q}&sort=updated&order=desc&per_page=${limit}`);
+  return (data.items || []).map((r) => ({
+    source: "github_search",
+    id: String(r.id || ""),
+    title: `${r.full_name}: ${r.description || ""}`.slice(0, 140),
+    url: r.html_url || "",
+    discussionUrl: r.html_url || "",
+    author: r.owner?.login || "",
+    likes: r.stargazers_count || 0,
+    comments: r.open_issues_count || 0,
+    postedAt: r.updated_at || "",
+    text: Array.isArray(r.topics) ? r.topics.join(", ") : "",
+  }));
+}
+
 export default function (pi) {
   pi.registerTool({
     name: "pulse_sense",
     label: "PulseSense Outer-World Scanner",
     description:
-      "1-call outer-world demand scanner: queries free public APIs (HN Algolia, Lobste.rs), scores results for Willingness-to-Pay (forced_migration, paywall_escape, regulatory_deadline, budget_leak), and returns ranked JSON + exact Monid follow-up recipes.",
+      "1-call outer-world demand scanner (v0.2.0): queries 4 free public APIs (HN Algolia, Lobste.rs, Dev.to, GitHub Search), scores results for Willingness-to-Pay (forced_migration, paywall_escape, regulatory_deadline, budget_leak), and returns ranked JSON + exact Monid follow-up recipes.",
     parameters: Type.Object({
       query: Type.String({ description: "Short keyword phrase (e.g. 'paywall', 'deprecated', 'migration', 'pricing')" }),
       sources: Type.Optional(
-        Type.Array(Type.String(), { description: "Subset of ['hn', 'lobsters'] (default: ['hn', 'lobsters'])" })
+        Type.Array(Type.String(), { description: "Subset of ['hn', 'lobsters', 'devto', 'github'] (default: ['hn', 'lobsters', 'devto'])" })
       ),
       limit: Type.Optional(Type.Number({ description: "Max items per source (default: 8, max: 20)" })),
     }),
     async execute(_toolCallId, params) {
       const query = String(params.query || "deprecated").trim();
-      const sources = Array.isArray(params.sources) && params.sources.length ? params.sources : ["hn", "lobsters"];
+      const sources = Array.isArray(params.sources) && params.sources.length ? params.sources : ["hn", "lobsters", "devto"];
       const limit = Math.max(1, Math.min(20, Number(params.limit) || 8));
 
       const results = [];
@@ -127,6 +161,20 @@ export default function (pi) {
           scanLobsters(limit)
             .then((rows) => results.push(...rows))
             .catch((e) => errors.push({ source: "lobsters", error: String(e.message || e) }))
+        );
+      }
+      if (sources.includes("devto")) {
+        jobs.push(
+          scanDevto(query, limit)
+            .then((rows) => results.push(...rows))
+            .catch((e) => errors.push({ source: "devto", error: String(e.message || e) }))
+        );
+      }
+      if (sources.includes("github")) {
+        jobs.push(
+          scanGitHub(query, limit)
+            .then((rows) => results.push(...rows))
+            .catch((e) => errors.push({ source: "github", error: String(e.message || e) }))
         );
       }
       await Promise.all(jobs);
